@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Vehiclepedia",
+    "slug": "vehiclepedia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "vehiclepedia",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "uk.co.vehiclepedia.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "uk.co.vehiclepedia.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1D293D",
+        "foregroundImage": "./assets/android-foreground.png",
+        "monochromeImage": "./assets/android-monochrome.png"
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1D293D",
+          "image": "./assets/splash.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification.png",
+          "color": "#1D293D",
+          "defaultChannel": "reminders"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Vehiclepedia uses your location to find fuel prices near you."
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-web-browser",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
