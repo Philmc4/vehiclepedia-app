@@ -1,5 +1,5 @@
 // How the website reads the DVLA, DVSA and premium data, kept in step with
-// lib/utils.js and lib/vehicleVariants.js in Motabase.
+// lib/utils.js and lib/vehicleVariants.js in Vehiclepedia web.
 
 import { formatDate } from './format';
 import type { DvsaData, MotTest, Report, VehicleData } from './types';
@@ -60,10 +60,10 @@ export function getTaxCost(vehicle: VehicleData): TaxCost | null {
 /** Cars listed over £40,000 pay extra until six years after they were made. */
 export const luxuryTaxEnds = (vehicle: VehicleData) =>
   vehicle.yearOfManufacture &&
-  !isMotorbike(vehicle.typeApproval) &&
-  !isHeavy(vehicle) &&
-  !vehicle.monthOfFirstDvlaRegistration &&
-  vehicle.yearOfManufacture > new Date().getFullYear() - 6
+    !isMotorbike(vehicle.typeApproval) &&
+    !isHeavy(vehicle) &&
+    !vehicle.monthOfFirstDvlaRegistration &&
+    vehicle.yearOfManufacture > new Date().getFullYear() - 6
     ? vehicle.yearOfManufacture + 6
     : null;
 
@@ -140,10 +140,10 @@ export function getChecks({ premium, vehicleData, dvsaData, vdgData }: Report): 
     imported
       ? { label: 'Imported', result: 'Issue found', tone: 'bad' }
       : known(
-          'Imported',
-          results.VehicleDetails,
-          status.IsImported || status.IsImportedFromNi || status.IsImportedFromOutsideEu,
-        ),
+        'Imported',
+        results.VehicleDetails,
+        status.IsImported || status.IsImportedFromNi || status.IsImportedFromOutsideEu,
+      ),
     recall,
     known(
       'Colour changes',

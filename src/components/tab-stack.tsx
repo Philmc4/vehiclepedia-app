@@ -34,9 +34,16 @@ export function HeaderActions({ onShare, sharing = false }: { onShare?: () => vo
           <Stack.Toolbar.Button
             icon="square.and.arrow.up"
             accessibilityLabel="Share PDF report"
-            disabled={sharing}
+            hidden={sharing}
             onPress={onShare}
           />
+        )}
+        {onShare && (
+          <Stack.Toolbar.View hidden={!sharing}>
+            <View accessible accessibilityLabel="Preparing PDF report" style={styles.button}>
+              <ActivityIndicator color={theme.text} />
+            </View>
+          </Stack.Toolbar.View>
         )}
         <Stack.Toolbar.Button
           icon="person.crop.circle"

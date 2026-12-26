@@ -1,20 +1,20 @@
 # Vehiclepedia app
 
-Expo SDK 58 app for iOS and Android. It uses the website (Motabase) as its API and the same Supabase accounts.
+Expo SDK 58 app for iOS and Android. It uses the website (Vehiclepedia web) as its API and the same Supabase accounts.
 
 ## Run it
 
 Remote notifications and Liquid Glass need a development build, not Expo Go.
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env     # then fill in the two Supabase values
-npx expo run:ios         # needs Xcode 26 or later for Liquid Glass
-npx expo run:android
+pnpm expo run:ios        # needs Xcode 26 or later for Liquid Glass
+pnpm expo run:android
 ```
 
-To use Motabase running on your Mac, set `EXPO_PUBLIC_API_URL` to its network address, such as
-`http://192.168.1.20:3000`, and set `SITE_URL` in Motabase to the same address so payments return to the app.
+To use Vehiclepedia web running on your Mac, set `EXPO_PUBLIC_API_URL` to its network address, such as
+`http://192.XXX.1.20:3000`, and set `SITE_URL` in Vehiclepedia web to the same address so payments return to the app.
 
 ## Before notifications work
 
@@ -24,13 +24,13 @@ To use Motabase running on your Mac, set `EXPO_PUBLIC_API_URL` to its network ad
    `"googleServicesFile": "./google-services.json"` under `android` in `app.json`, and upload the FCM V1 key
    with the same `credentials` command.
 
-## Motabase changes the app needs
+## Vehiclepedia web changes the app needs
 
-They are in `motabase-mobile.patch`, in the Motabase folder.
+They are in `Vehiclepedia web-mobile.patch`, in the Vehiclepedia web folder.
 
 ```bash
 git checkout -b mobile-api
-git apply motabase-mobile.patch
+git apply Vehiclepedia web-mobile.patch
 ```
 
 Then run `supabase/sql/push_tokens.sql` in the Supabase SQL editor, and deploy. There are no new required

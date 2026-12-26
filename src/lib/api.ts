@@ -85,10 +85,25 @@ const query = (params: Record<string, string | number>) =>
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
     .join('&');
 
-export const api = {
-  search: (registration: string) => json<Report>('/api/mobile/search', 'POST', { registration }),
+const getSavedReport = (registration: string) =>
+  json<Report>(`/api/mobile/vehicle?${query({ regnumber: registration })}`);
 
-  report: (registration: string) => json<Report>(`/api/mobile/vehicle?${query({ regnumber: registration })}`),
+export const api = {
+  /** Checks a vehicle. If that fails, opens the report saved by an earlier search, if there is one. */
+  search: async (registration: string) => {
+    try {
+      return await json<Report>('/api/mobile/search', 'POST', { registration });
+    } catch (error) {
+      // 502: the server couldn't fetch or save the details. 429: today's searches are used up.
+      const { status } = error as ApiError;
+      if (status !== 502 && status !== 429) throw error;
+      return await getSavedReport(registration).catch(() => {
+        throw error;
+      });
+    }
+  },
+
+  report: getSavedReport,
 
   history: (offset = 0) =>
     json<{ searches: HistoryItem[]; hasMore: boolean }>(`/api/mobile/history?${query({ offset })}`),
